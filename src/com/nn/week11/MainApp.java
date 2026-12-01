@@ -121,6 +121,7 @@ public class MainApp extends Application {
 		wd.setDisable(busy);
 		ref.setDisable(busy);
 		hist.setDisable(busy);
+		progress.setVisible(busy);
 	}
 	
 	private void updateBalance(Label label) {
