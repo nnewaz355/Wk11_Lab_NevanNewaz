@@ -14,12 +14,27 @@ import com.nn.week11.model.BankTransaction;
 
 public class TransactionDao {
     public List<BankTransaction> findRecentByAccountId(int accountId) throws SQLException{
-    	String sql = "SELECT transaction_id, transaction_type, amount, balance_after, transaction_time WHERE account_id = ?";
+    	String sql = "SELECT transaction_id,"
+    			+"transaction_type,"
+    			+"amount, balance_after,"
+    			+"transaction_time "
+    			+"WHERE account_id = ? "
+    			+"ORDER BY "
+    			+"transaction_time DESC,"
+    			+"transaction_id DESC LIMIT 50";
     	List<BankTransaction> list = new ArrayList<>();
+    	//creates dynamic list and can grow as needed
+    	
     	try(Connection c=DatabaseConnection.getDBConnection(); PreparedStatement p = c.prepareStatement(sql);){
     		p.setInt(1, accountId);
     		try(ResultSet r=p.executeQuery()){
-    			while(r.next()) list.add(new BankTransaction(r.getLong("transaction_id"), r.getInt("account_id"), r.getString("transaction_type"), r.getBigDecimal("amount"), r.getBigDecimal("balance_after"), r.getObject("transaction_time", LocalDateTime.class)));
+    			while(r.next()) 
+    				list.add(new BankTransaction(
+    						r.getLong("transaction_id"), 
+    						r.getString("transaction_type"), 
+    						r.getBigDecimal("amount"), 
+    						r.getBigDecimal("balance_after"), 
+    						r.getTimestamp("transaction_time").toLocalDateTime()));
     		}
     	}
     	return list;

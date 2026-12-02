@@ -5,15 +5,13 @@ import java.time.LocalDateTime;
 
 public class BankTransaction {
 	private final long transactionId;
-	private final int accountId;
 	private final String transactionType;
 	private final BigDecimal amount;
 	private final BigDecimal balanceAfter;
 	private final LocalDateTime transactionTime;
 	
-	public BankTransaction(long transactionId, int accountId, String transactionType, BigDecimal amount, BigDecimal balanceAfter, LocalDateTime time) {
+	public BankTransaction(long transactionId, String transactionType, BigDecimal amount, BigDecimal balanceAfter, LocalDateTime time) {
 		this.transactionId = transactionId;
-		this.accountId = accountId;
 		this.transactionType = transactionType;
 		this.amount = amount;
 		this.balanceAfter = balanceAfter;
@@ -22,10 +20,6 @@ public class BankTransaction {
 
 	public long getTransactionId() {
 		return this.transactionId;
-	}
-
-	public int getAccountId() {
-		return this.accountId;
 	}
 
 	public String getTransactionType() {
