@@ -3,7 +3,7 @@
 Hey! What's up? This project is a desktop ATM banking simulator for **Campus Bank**, a fictional institution. It utilizes JavaFX, JDBC, and Threads to allow users to log in with a sample account number and PIN, view the account balance, deposit funds, withdraw funds, and review transaction history.
 
 **A Gentle Reminder:**
-Because this solution is only an educational simulation, real banks, payment networks, debit cards, or customer data are not, nor will it be used.
+Because this solution is only an educational simulation, real banks, payment networks, debit cards, or customer data are not, nor will it, be used.
 
 ## Features and implementation status
 
@@ -11,7 +11,6 @@ The project currently includes a JavaFX login/dashboard UI, account and transact
 
 Some parts are still incomplete or need correction before the application can be considered fully working:
 
-- The transaction-history SQL currently omits `FROM transactions`, so history loading needs a fix.
 - Deposit and withdrawal tasks in the UI do not yet handle completion/failure to refresh the balance, history, status, or button state consistently.
 - The database connection class returns `null` after a connection error, rather than reporting the JDBC exception clearly.
 - PINs currently use unsalted SHA-256, not a salted password-hashing scheme. This is a classroom demo and should not be used for real credentials.
