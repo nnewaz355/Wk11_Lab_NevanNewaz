@@ -234,7 +234,6 @@ public class MainApp extends Application {
 			if (progress!=null) {
 				progress.setVisible(false);
 			}
-			status.setText("History loaded.");
 		});
 		task.setOnFailed(e->{
 			status.setText("History error: "+error(task.getException()));
