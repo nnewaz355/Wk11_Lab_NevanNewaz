@@ -231,11 +231,17 @@ public class MainApp extends Application {
 			if (button != null) {
 				button.setDisable(false);
 			}
+			if (progress!=null) {
+				progress.setVisible(false);
+			}
 		});
 		task.setOnFailed(e->{
 			status.setText("History error: "+error(task.getException()));
 			if (button != null) {
 				button.setDisable(false);
+			}
+			if (progress!=null) {
+				progress.setVisible(false);
 			}
 		});
 		runTask(task);
