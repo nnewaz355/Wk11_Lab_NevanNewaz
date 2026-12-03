@@ -134,7 +134,7 @@ public class MainApp extends Application {
 		statusRow.setAlignment(Pos.CENTER_LEFT);
 		VBox content = new VBox(15, title, new HBox(18, customer, number), 
 				balance, new Separator(),
-				new Label("ATM Operations"), amount, actions, new Separator(), new Label("Recent Transactions"),
+				new Label("ATM Operations"), amount, actions, new Separator(), new Label("Recent Transactions"), table,
 				historyButton, statusRow, logout);
 		content.setPadding(new Insets(22));
 		stage.setScene(new Scene(content, 850, 650));
