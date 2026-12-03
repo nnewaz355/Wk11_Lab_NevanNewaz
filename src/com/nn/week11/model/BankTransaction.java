@@ -33,6 +33,11 @@ public class BankTransaction {
 	public BigDecimal getBalanceAfter() {
 		return this.balanceAfter;
 	}
+
+	public LocalDateTime getTransactionTime() {
+		return transactionTime;
+	}
+	
 	
 	
 }
