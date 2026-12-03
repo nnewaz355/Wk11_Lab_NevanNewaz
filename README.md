@@ -36,9 +36,9 @@ The checked-in `.classpath` contains absolute Windows paths from the development
 Install a JDK 25, Eclipse, MySQL Server 8 or newer, the JavaFX SDK, and MySQL Connector/J. The assignment permits Java 21 if approved by the instructor; the checked-in Eclipse project is configured for Java 25.
 
 Links:
-https://mvnrepository.com/artifact/com.mysql/mysql-connector-j
-https://dev.mysql.com/downloads/file/?id=552803
-https://download2.gluonhq.com/openjfx/21.0.13/openjfx-21.0.13_windows-x64_bin-sdk.zip
+- https://mvnrepository.com/artifact/com.mysql/mysql-connector-j
+- https://dev.mysql.com/downloads/file/?id=552803
+- https://download2.gluonhq.com/openjfx/21.0.13/openjfx-21.0.13_windows-x64_bin-sdk.zip
 
 ### 2. Create and seed the database
 
@@ -106,19 +106,17 @@ The SQL stores SHA-256 PIN digests, not the plaintext PINs. These are sample-onl
 The current repository does not yet include a dedicated two-worker concurrency-test screen or recorded test evidence. The transaction logic should be tested against a running MySQL instance before relying on the behavior.
 
 ## Testing checklist
-
-After completing the outstanding fixes, verify:
-
-- Valid and invalid login behavior
-- Deposit and withdrawal with positive amounts, zero/negative values, malformed values, and amounts with more than two decimal places
-- Insufficient-funds rejection without changing the balance
-- Balance refresh and newest-first transaction history
-- Application responsiveness while database work is running
-- Database unavailable behavior
-- Two simultaneous withdrawals against the same account, confirming the balance never becomes negative
+| Test                   | Action                                | Expected                                             | Result |
+| ---------------------- | ------------------------------------- | ---------------------------------------------------- | ------ |
+| Valid login            | 10000001 / 1234                       | Dashboard for John Smith                             | TBD    |
+| Invalid login          | 10000001 / 9999                       | "Invalid account number or PIN."; no account details | TBD    |
+| Empty fields           | Login with empty fields               | "Enter account number and PIN"                       | TBD    |
+| Deposit                | 50.00                                 | Balance +50.00, history row added                    | TBD    |
+| Withdrawal             | 20.00                                 | Balance -20.00, history row added                    | TBD    |
+| Insufficient funds     | 9999.99                               | Rejected, balance unchanged                          | TBD    |
+| Invalid amount         | 0, -5, abc, 12.345, 1e3, 10000.01     | Validation error, no database change                 | TBD    |
+| Database unavailable   | Stop MySQL and attempt an operation   | Friendly error; interface remains responsive         | TBD    |
+| Concurrent withdrawals | Jane Doe $100.00, A $60.00 + B $60.00 | One succeeds, one is rejected, final $40.00          | TBD    |
+| Refresh history        | Complete transaction and reload       | New transaction appears correctly                    | TBD    |
 
 No test results are claimed in this README; record actual results after running the checks locally.
-
-## Safety reminder
-
-This application is an educational example. Do not connect it to real banking systems, use real customer information, or reuse real PINs/passwords. The current SHA-256 PIN approach and hardcoded local database configuration are not suitable for production.
