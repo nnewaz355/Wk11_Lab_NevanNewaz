@@ -8,6 +8,8 @@ import com.nn.week11.model.BankTransaction;
 import com.nn.week11.service.AtmService;
 
 import javafx.application.Application;
+import javafx.beans.property.SimpleLongProperty;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.concurrent.Task;
 import javafx.geometry.Insets;
@@ -18,6 +20,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.Separator;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
@@ -106,7 +109,7 @@ public class MainApp extends Application {
 		ProgressIndicator progress = new ProgressIndicator();
 		progress.setMaxSize(22, 22);
 		progress.setVisible(false);
-		TableView<BankTransaction> table = createHistoryTable(); //TODO: implement create history table method
+		TableView<BankTransaction> table = createHistoryTable();
 		
 		deposit.setOnAction(e -> {
 			moneyOperation(amount, true, deposit, withdraw, refresh, historyButton, progress, balance, table);
@@ -135,6 +138,23 @@ public class MainApp extends Application {
 		content.setPadding(new Insets(22));
 		stage.setScene(new Scene(content, 850, 650));
 		loadHistory(table, historyButton, progress);
+	}
+	
+	private TableView<BankTransaction> createHistoryTable() {
+		TableView<BankTransaction> table = new TableView<>();
+		TableColumn<BankTransaction, Number> id = new TableColumn<>("ID");
+		id.setCellValueFactory(v -> new SimpleLongProperty(v.getValue().getTransactionId()));
+		TableColumn<BankTransaction, String> type = new TableColumn<>("Type");
+		type.setCellValueFactory(v -> new SimpleStringProperty(v.getValue().getTransactionType()));
+		TableColumn<BankTransaction, String> amount = new TableColumn<>("Amount");
+		amount.setCellValueFactory(v -> new SimpleStringProperty(v.getValue().getAmount().toPlainString()));
+		TableColumn<BankTransaction, String> after = new TableColumn<>("Balance After");
+		after.setCellValueFactory(v -> new SimpleStringProperty(v.getValue().getBalanceAfter().toPlainString()));
+		TableColumn<BankTransaction, String> time = new TableColumn<>("Date / Time");
+		time.setCellValueFactory(v -> new SimpleStringProperty(v.getValue().getTransactionTime().toString()));
+		table.getColumns().addAll(id,type, amount, after, time);
+		table.setPrefHeight(230);
+		return table;
 	}
 	
 	private void moneyOperation(TextField field, boolean isDeposit, Button dep, Button wd, Button ref, Button hist, ProgressIndicator progress, Label balance, TableView<BankTransaction> table) {
