@@ -24,4 +24,4 @@ FOREIGN KEY (account_id) REFERENCES accounts(account_id)
 
 INSERT INTO accounts (account_number, customer_name, pin_hash, balance) VALUES
 ('1000000001', 'John Smith', SHA2('1234', 256), 500.00),
-('1000000002', 'Jane Doe', SHA2('5678', 256), 1000.00);
+('1000000002', 'Jane Doe', SHA2('5678', 256), 1000.00); 
