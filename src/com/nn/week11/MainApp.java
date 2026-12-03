@@ -92,7 +92,7 @@ public class MainApp extends Application {
 		Label title = new Label("CAMPUS BANK");
 		title.setStyle("-fx-font-size:25px; -fx-font-weight:bold; -fx-text-fill:#17365D;");
 		Label customer = new Label("Welcome, "+account.getCustomerName());
-		Label number = new Label("Account: ******"
+		Label number = new Label("Account: "+("*".repeat(account.getAccountNumber().length()-4))
 				+ account.getAccountNumber().substring(Math.max(0, account.getAccountNumber().length() - 4)));
 		Label balance = new Label();
 		balance.setStyle("-fx-font-size:20px;-fx-font-weight:bold");
@@ -177,7 +177,20 @@ public class MainApp extends Application {
 			protected Account call() throws Exception{
 				return isDeposit?service.deposit(account.getAccountId(), value):service.withdraw(account.getAccountId(), value);
 			}
+			
 		};
+		task.setOnSucceeded(e->{
+			account=task.getValue();
+			updateBalance(balance);
+			field.clear();
+			status.setText(isDeposit?"Deposit completed.":"Withdrawal completed.");
+			setBusy(false, dep, wd, ref, hist, progress);
+			loadHistory(table, hist, progress);
+		});
+		task.setOnFailed(e->{
+			status.setText("Operation failed: "+error(task.getException()));
+			setBusy(false, dep, wd, ref, hist, progress);
+		});
 		runTask(task);
 	}
 	
@@ -190,6 +203,7 @@ public class MainApp extends Application {
 			account=task.getValue();
 			updateBalance(balance);
 			status.setText("Balance refreshed.");
+			
 		});
 		task.setOnFailed(e->{
 			status.setText("Refresh failed: "+error(task.getException()));
