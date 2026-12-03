@@ -17,8 +17,10 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.Separator;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -83,7 +85,57 @@ public class MainApp extends Application {
 		stage.setScene(new Scene(root, 520, 420));
 	}
 	
-	private void showDashboard() {}
+	private void showDashboard() {
+		Label title = new Label("CAMPUS BANK");
+		title.setStyle("-fx-font-size:25px; -fx-font-weight:bold; -fx-text-fill:#17365D;");
+		Label customer = new Label("Welcome, "+account.getCustomerName());
+		Label number = new Label("Account: ******"
+				+ account.getAccountNumber().substring(Math.max(0, account.getAccountNumber().length() - 4)));
+		Label balance = new Label();
+		balance.setStyle("-fx-font-size:20px;-fx-font-weight:bold");
+		updateBalance(balance);
+		
+		TextField amount = new TextField();
+		amount.setPromptText("Amount (e.g. 25.00)");
+		Button deposit = new Button("Deposit");
+		Button withdraw = new Button("Withdraw");
+		Button refresh = new Button("Refresh Balance");
+		Button historyButton = new Button("Refresh History");
+		Button logout = new Button("Logout");
+		status = new Label("Ready.");
+		ProgressIndicator progress = new ProgressIndicator();
+		progress.setMaxSize(22, 22);
+		progress.setVisible(false);
+		TableView<BankTransaction> table = createHistoryTable(); //TODO: implement create history table method
+		
+		deposit.setOnAction(e -> {
+			moneyOperation(amount, true, deposit, withdraw, refresh, historyButton, progress, balance, table);
+		});
+		withdraw.setOnAction(e -> {
+			moneyOperation(amount, false, deposit, withdraw, refresh, historyButton, progress, balance, table);
+		});
+		refresh.setOnAction(e -> {
+			refreshBalance(balance, refresh, progress);
+		});
+		historyButton.setOnAction(e -> {
+			loadHistory(table, historyButton, progress);
+		});
+		logout.setOnAction(e -> {
+			account = null;
+			showLogin();
+		});
+		
+		HBox actions = new HBox(9, deposit, withdraw, refresh);
+		actions.setAlignment(Pos.CENTER_LEFT);
+		HBox statusRow = new HBox(8, progress, status);
+		statusRow.setAlignment(Pos.CENTER_LEFT);
+		VBox content = new VBox(15, title, new HBox(18, customer, number), 
+				new Label("ATM Operations"), amount, actions, new Separator(), new Label("Recent Transactions"),
+				historyButton, statusRow, logout);
+		content.setPadding(new Insets(22));
+		stage.setScene(new Scene(content, 850, 650));
+		loadHistory(table, historyButton, progress);
+	}
 	
 	private void moneyOperation(TextField field, boolean isDeposit, Button dep, Button wd, Button ref, Button hist, ProgressIndicator progress, Label balance, TableView<BankTransaction> table) {
 		BigDecimal value;
