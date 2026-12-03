@@ -107,11 +107,11 @@ The current repository does not yet include a dedicated two-worker concurrency-t
 ## Testing checklist
 | Test                   | Action                                | Expected                                             | Result |
 | ---------------------- | ------------------------------------- | ---------------------------------------------------- | ------ |
-| Valid login            | 10000001 / 1234                       | Dashboard for John Smith                             | TBD    |
-| Invalid login          | 10000001 / 9999                       | "Invalid account number or PIN."; no account details | TBD    |
-| Empty fields           | Login with empty fields               | "Enter account number and PIN"                       | TBD    |
-| Deposit                | 50.00                                 | Balance +50.00, history row added                    | TBD    |
-| Withdrawal             | 20.00                                 | Balance -20.00, history row added                    | TBD    |
+| Valid login            | 10000001 / 1234                       | Dashboard for John Smith                             | Pass    |
+| Invalid login          | 10000001 / 9999                       | "Invalid account number or PIN."; no account details | Pass    |
+| Empty fields           | Login with empty fields               | "Enter account number and PIN"                       | Pass    |
+| Deposit                | 50.00                                 | Balance +50.00, history row added                    | Pass    |
+| Withdrawal             | 20.00                                 | Balance -20.00, history row added                    | Pass    |
 | Insufficient funds     | 9999.99                               | Rejected, balance unchanged                          | TBD    |
 | Invalid amount         | 0, -5, abc, 12.345, 1e3, 10000.01     | Validation error, no database change                 | TBD    |
 | Database unavailable   | Stop MySQL and attempt an operation   | Friendly error; interface remains responsive         | TBD    |
