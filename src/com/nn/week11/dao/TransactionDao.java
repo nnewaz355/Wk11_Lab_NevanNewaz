@@ -18,6 +18,7 @@ public class TransactionDao {
     			+"transaction_type,"
     			+"amount, balance_after,"
     			+"transaction_time "
+    			+"FROM transactions "
     			+"WHERE account_id = ? "
     			+"ORDER BY "
     			+"transaction_time DESC,"
