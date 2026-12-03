@@ -203,7 +203,7 @@ public class MainApp extends Application {
 			account=task.getValue();
 			updateBalance(balance);
 			status.setText("Balance refreshed.");
-			
+			button.setDisable(false);
 		});
 		task.setOnFailed(e->{
 			status.setText("Refresh failed: "+error(task.getException()));
