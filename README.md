@@ -15,7 +15,6 @@ Some parts are still incomplete or need correction before the application can be
 - Deposit and withdrawal tasks in the UI do not yet handle completion/failure to refresh the balance, history, status, or button state consistently.
 - The database connection class returns `null` after a connection error, rather than reporting the JDBC exception clearly.
 - PINs currently use unsalted SHA-256, not a salted password-hashing scheme. This is a classroom demo and should not be used for real credentials.
-- The SQL reset script drops the tables without `IF EXISTS`; review the script before rerunning it against a database containing data you want to keep.
 - No README-referenced screenshots or written concurrency-test evidence are currently included in the repository.
 
 ## Software versions

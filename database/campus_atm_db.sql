@@ -1,8 +1,8 @@
 CREATE DATABASE IF NOT EXISTS campus_atm_db;
 USE campus_atm_db;
 
-drop table transactions;
-drop table accounts;
+drop table IF EXISTS transactions;
+drop table IF EXISTS accounts;
 
 CREATE TABLE IF NOT EXISTS accounts (
 account_id INT PRIMARY KEY AUTO_INCREMENT,
