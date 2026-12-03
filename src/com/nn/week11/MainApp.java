@@ -10,12 +10,17 @@ import com.nn.week11.service.AtmService;
 import javafx.application.Application;
 import javafx.collections.FXCollections;
 import javafx.concurrent.Task;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class MainApp extends Application {
@@ -40,9 +45,42 @@ public class MainApp extends Application {
 		pin.setPromptText("PIN");
 		Button login = new Button("Login");
 		login.setDefaultButton(true);
+		Label message = new Label();
 		login.setOnAction(e -> {
-			if (number.getText().isBlank() || pin.getText().isBlank()) {}
+			if (number.getText().isBlank() || pin.getText().isBlank()) {
+				message.setText("Enter account number and PIN");
+				return;
+			}
+			login.setDisable(true);
+			message.setText("Checking account...");
+			Task<Account> task = new Task<>() {
+				@Override
+				protected Account call() throws Exception {
+					return service.login(number.getText().trim(), pin.getText());
+				}
+			};
+			task.setOnSucceeded(x -> {
+				login.setDisable(false);
+				if(task.getValue() == null) {
+					message.setText("Invalid account number or PIN.");
+				} else {
+					account = task.getValue();
+					showDashboard();
+				}
+			});
+			task.setOnFailed(x -> {
+				login.setDisable(false);
+				message.setText("Login error: "+ error(task.getException()));
+			});
+			runTask(task);
 		});
+		VBox box = new VBox(12, title, new Label("ATM Banking Simulator"), number, pin, login, message);
+		box.setAlignment(Pos.CENTER);
+		box.setPadding(new Insets(30));
+		box.setMaxHeight(350);
+		StackPane root = new StackPane(box);
+		root.setStyle("-fx-background-color: #F2F6FA");
+		stage.setScene(new Scene(root, 520, 420));
 	}
 	
 	private void showDashboard() {}
