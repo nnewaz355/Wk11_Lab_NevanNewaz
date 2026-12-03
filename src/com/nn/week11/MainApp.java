@@ -133,6 +133,7 @@ public class MainApp extends Application {
 		HBox statusRow = new HBox(8, progress, status);
 		statusRow.setAlignment(Pos.CENTER_LEFT);
 		VBox content = new VBox(15, title, new HBox(18, customer, number), 
+				balance, new Separator(),
 				new Label("ATM Operations"), amount, actions, new Separator(), new Label("Recent Transactions"),
 				historyButton, statusRow, logout);
 		content.setPadding(new Insets(22));
