@@ -154,6 +154,7 @@ public class MainApp extends Application {
 		TableColumn<BankTransaction, String> time = new TableColumn<>("Date / Time");
 		time.setCellValueFactory(v -> new SimpleStringProperty(v.getValue().getTransactionTime().toString()));
 		table.getColumns().addAll(id,type, amount, after, time);
+		table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 		table.setPrefHeight(230);
 		return table;
 	}
