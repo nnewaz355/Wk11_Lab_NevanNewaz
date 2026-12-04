@@ -114,7 +114,7 @@ The current repository does not yet include a dedicated two-worker concurrency-t
 | Withdrawal             | 20.00                                 | Balance -20.00, history row added                    | Pass    |
 | Insufficient funds     | 9999.99                               | Rejected, balance unchanged                          | Pass    |
 | Invalid amount         | 0, -5, abc, 12.345     | Validation error, no database change                 | Pass    |
-| Database unavailable   | Stop MySQL and attempt an operation   | Friendly error; interface remains responsive         | TBD    |
+| Database unavailable   | Stop MySQL and attempt an operation   | Friendly error; interface remains responsive         | Pass    |
 | Concurrent withdrawals | Jane Doe $100.00, A $60.00 + B $60.00 | One succeeds, one is rejected, final $40.00          | Pass    |
 | Refresh history        | Complete transaction and reload       | New transaction appears correctly                    | Pass    |
 
