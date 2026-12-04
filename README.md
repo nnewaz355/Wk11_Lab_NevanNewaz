@@ -67,7 +67,13 @@ Import the folder as an existing Eclipse project. In **Project > Properties > Ja
 - Add `mysql-connector-j-9.7.0.jar` to the classpath.
 - Ensure the project JRE is set to Java SE 25.
 
-### 5. Run
+### 5. VM Arguments
+Before running the application, navigate to **Run > Run Configurations > Arguments** and input the following as VM Arguments:
+```
+--module-path "C:\Users\nevan\Documents\Courses II\Semester I\Java Programming\Week 8\openjfx-21.0.13_windows-x64_bin-sdk\javafx-sdk-21.0.13\lib" --add-modules javafx.controls,javafx.fxml
+```
+
+### 6. Run
 
 Run `com.nn.week11.MainApp` as a Java application from Eclipse. If JavaFX reports that runtime components are missing, configure the JavaFX SDK module path and `javafx.controls` in the run configuration.
 
